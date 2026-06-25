@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="userDao" class="com.st85230132.demo2.dao.UserDaoForMysql"/>
+
+
+    <bean id ="userList1" factory-bean="userDao" factory-method="getAllUsers"/>
+
+    <bean id="zhangsan" class="com.st85230132.demo2.domain.UserInfo" scope="singleton">
+        <property name="username" value="zhangsan"/>
+        <property name="age" value="13"/>
+        <property name="hobby">
+            <list>
+                <value>reading</value>
+                <value>music</value>
+            </list>
+        </property>
+        <property name="score">
+            <map>
+                <entry key="yuwen" value="98"/>
+                <entry key="数学" value="95"/>
+            </map>
+        </property>
+    </bean>
+
+    <bean id="lisi" class="com.st85230132.demo2.domain.UserInfo">
+        <property name="username" value="lisi"/>
+        <property name="age" value="23"/>
+    </bean>
+
+    <!-- 3. 定义 UserService Bean（id 改为 userService，不再重复） -->
+    <bean id="userService" class="com.st85230132.demo2.service.UserService">
+        <constructor-arg name="userDao" ref="userDao"/>
+
+        <property name="users" ref="userList1"/>
+    </bean>
+
+</beans>

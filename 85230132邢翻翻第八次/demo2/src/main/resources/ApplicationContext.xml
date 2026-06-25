@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+<!--    <bean id="userDao" class="com.st85230132.demo2.dao.UserDaoForMysql"/>
+
+
+    <bean id ="userList1" factory-bean="userDao" factory-method="getAllUsers"/>
+
+    <bean id="zhangsan" class="com.st85230132.demo2.domain.UserInfo" scope="singleton">
+        <property name="username" value="zhangsan"/>
+        <property name="age" value="13"/>
+        <property name="hobby">
+            <list>
+                <value>reading</value>
+                <value>music</value>
+            </list>
+        </property>
+        <property name="score">
+            <map>
+                <entry key="yuwen" value="98"/>
+                <entry key="数学" value="95"/>
+            </map>
+        </property>
+    </bean>
+
+    <bean id="lisi" class="com.st85230132.demo2.domain.UserInfo">
+        <property name="username" value="lisi"/>
+        <property name="age" value="23"/>
+    </bean>
+
+    <bean id="userService" class="com.st85230132.demo2.service.UserService">
+    <bean id="userService" class="com.st85230124.demo2.service.UserService">
+        <constructor-arg name="userDao" ref="userDao"/>
+
+        <property name="users" ref="userList1"/>
+    </bean>-->
+
+        <!-- 扫描范围的确定，如果范围大，消耗性能，如果范围小，那么支持的范围小 -->
+        <context:component-scan base-package="com.st85230132.demo2"/>
+
+        <bean id="testProxy" class="org.springframework.aop.framework.ProxyFactoryBean">
+                <!-- 指定代理实现的接口 -->
+                <property name="proxyInterfaces" value="com.st85230132.demo2.service.dao.UserDao"/>
+                <!-- 指定目标对象 -->
+                <property name="target" ref="mysqlUserDao"/>
+                <!-- 指定切面，植入环绕通知 -->
+                <property name="interceptorNames" value="myAspect"/>
+                <!-- 指定代理方式，true 表示指定 CGLIB 动态代理；默认为 false，指定 JDK 动态代理 -->
+                <property name="proxyTargetClass" value="true"/>
+        </bean>
+</beans>

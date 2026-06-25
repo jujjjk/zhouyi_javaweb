@@ -1,0 +1,6 @@
+**/node_modules/
+.deep-copilot/
+.github/
+TestProxy03/
+.idea/
+target/
